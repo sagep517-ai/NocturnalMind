@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="The Behavior Code by Nocturnal Mind — decode the hidden psychology behind human behavior. Premium dark psychology ebook." />
+<title>Nocturnal Mind — The Behavior Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #07060c;
+    --bg-2: #0d0a18;
+    --panel: rgba(22, 16, 40, 0.55);
+    --neon: #b026ff;
+    --neon-2: #d96bff;
+    --neon-soft: #8a00ff;
+    --glow: rgba(176, 38, 255, 0.7);
+    --text: #f1ecfb;
+    --muted: #aaa0c4;
+    --border: rgba(176, 38, 255, 0.35);
+    --radius: 20px;
+    --maxw: 1180px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Sora", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Ambient animated background glow */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(640px circle at 15% 12%, rgba(138, 0, 255, 0.38), transparent 55%),
+      radial-gradient(720px circle at 85% 88%, rgba(176, 38, 255, 0.34), transparent 55%),
+      radial-gradient(900px circle at 50% 50%, rgba(217, 107, 255, 0.18), transparent 60%);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(176, 38, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(176, 38, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 50% 40%, black, transparent 80%);
+  }
+  @keyframes drift {
+    0%   { transform: translate3d(0,0,0) scale(1); }
+    100% { transform: translate3d(0,-30px,0) scale(1.08); }
+  }
+
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    --pad-y: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: var(--pad-y) 32px;
+    font-family: "Sora", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--neon-soft), var(--neon));
+    box-shadow: 0 0 0 1px rgba(192,132,252,0.4), 0 14px 40px -10px var(--glow);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1px rgba(192,132,252,0.7), 0 22px 60px -12px var(--glow);
+  }
+  .btn-ghost {
+    color: var(--neon-2);
+    background: rgba(168,85,247,0.08);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover { transform: translateY(-3px); background: rgba(168,85,247,0.16); }
+
+  /* ---------- Nav ---------- */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(7,6,12,0.55);
+    border-bottom: 1px solid rgba(168,85,247,0.12);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.5px; }
+  .skull-badge {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 30% 25%, rgba(192,132,252,0.35), rgba(124,58,237,0.15));
+    border: 1px solid var(--border);
+    box-shadow: 0 0 18px -2px var(--glow);
+    font-size: 1.2rem;
+  }
+  .brand span.accent { color: var(--neon-2); }
+  .nav-links { display: flex; gap: 28px; align-items: center; font-size: 0.92rem; color: var(--muted); }
+  .nav-links a:hover { color: var(--neon-2); }
+  .nav-cta { padding: 10px 22px; font-size: 0.9rem; }
+  .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: 90px 0 60px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "Space Grotesk", monospace;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--neon-2);
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(168,85,247,0.07);
+    margin-bottom: 24px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neon-2); box-shadow: 0 0 10px var(--neon-2); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  h1.hero-title {
+    font-size: clamp(2.4rem, 5.4vw, 4.2rem);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 22px;
+  }
+  .grad-text {
+    background: linear-gradient(120deg, #fff 10%, var(--neon-2) 50%, var(--neon) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 22px rgba(168,85,247,0.35));
+  }
+  .hero-sub { font-size: 1.12rem; color: var(--muted); max-width: 540px; margin-bottom: 34px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .hero-meta { display: flex; gap: 28px; margin-top: 38px; flex-wrap: wrap; }
+  .hero-meta .stat strong { display: block; font-size: 1.6rem; color: #fff; }
+  .hero-meta .stat span { font-size: 0.82rem; color: var(--muted); }
+
+  /* Ebook mockup */
+  .mockup-stage { position: relative; display: grid; place-items: center; perspective: 1400px; }
+  @keyframes floaty { 0%,100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+
+  /* ---- 3D rotating book (front.png + back.png covers) ---- */
+  .book3d {
+    --bw: 300px;   /* cover width  */
+    --bh: 424px;   /* cover height (matches ~0.707 cover ratio) */
+    --bt: 44px;    /* book thickness */
+    width: var(--bw);
+    height: var(--bh);
+    max-width: 78vw;
+    perspective: 1700px;
+    animation: floaty 6s ease-in-out infinite;
+    filter: drop-shadow(0 45px 60px rgba(0,0,0,0.85)) drop-shadow(0 0 70px var(--glow));
+    cursor: grab;
+    touch-action: none;
+  }
+  .book3d:active { cursor: grabbing; }
+
+  .book3d__cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-6deg) rotateY(-28deg);
+    animation: spin360 18s linear infinite;
+  }
+  @keyframes spin360 {
+    from { transform: rotateX(-6deg) rotateY(0deg); }
+    to   { transform: rotateX(-6deg) rotateY(360deg); }
+  }
+
+  .bookface {
+    position: absolute;
+    top: 0; left: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+  .bookface.front, .bookface.back { width: var(--bw); height: var(--bh); }
+  .bookface.spine, .bookface.pages { width: var(--bt); height: var(--bh); left: calc(var(--bw)/2 - var(--bt)/2); }
+  .bookface.top, .bookface.bottom { width: var(--bw); height: var(--bt); top: calc(var(--bh)/2 - var(--bt)/2); }
+
+  .front {
+    transform: translateZ(calc(var(--bt)/2));
+    background: url("front.png") center/cover no-repeat, #120a22;
+    border: 1px solid rgba(217,107,255,0.45);
+    box-shadow: inset -10px 0 22px rgba(0,0,0,0.45);
+  }
+  .back {
+    transform: rotateY(180deg) translateZ(calc(var(--bt)/2));
+    background: url("back.png") center/cover no-repeat, #120a22;
+    border: 1px solid rgba(217,107,255,0.3);
+    box-shadow: inset 10px 0 22px rgba(0,0,0,0.45);
+  }
+  .spine {
+    transform: rotateY(-90deg) translateZ(calc(var(--bw)/2));
+    background: linear-gradient(var(--neon-soft), #2a1252);
+    border-right: 1px solid rgba(0,0,0,0.6);
+    display: grid; place-items: center;
+  }
+  .spine span {
+    writing-mode: vertical-rl;
+    font-family: "Space Grotesk"; font-weight: 700; letter-spacing: 3px;
+    font-size: 0.72rem; text-transform: uppercase; color: #f1ecfb;
+    text-shadow: 0 0 12px var(--glow); white-space: nowrap;
+  }
+  .pages {
+    transform: rotateY(90deg) translateZ(calc(var(--bw)/2));
+    background: repeating-linear-gradient(to bottom, #efe9f7 0, #efe9f7 2px, #cdc3e0 3px, #efe9f7 4px);
+  }
+  .top {
+    transform: rotateX(90deg) translateZ(calc(var(--bh)/2));
+    background: repeating-linear-gradient(to right, #efe9f7 0, #efe9f7 2px, #cdc3e0 3px, #efe9f7 4px);
+  }
+  .bottom {
+    transform: rotateX(-90deg) translateZ(calc(var(--bh)/2));
+    background: repeating-linear-gradient(to right, #efe9f7 0, #efe9f7 2px, #cdc3e0 3px, #efe9f7 4px);
+  }
+
+  .rotate-hint {
+    margin-top: 22px;
+    text-align: center; font-size: 0.8rem; color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .badge-float {
+    position: absolute; top: 6%; right: -4%;
+    background: linear-gradient(135deg, var(--neon-soft), var(--neon));
+    color: #fff; font-weight: 800; font-size: 0.95rem;
+    padding: 14px 18px; border-radius: 16px;
+    box-shadow: 0 12px 40px -8px var(--glow);
+    transform: rotate(6deg);
+    animation: floaty 5s ease-in-out infinite;
+    text-align: center; line-height: 1.1;
+  }
+  .badge-float small { display:block; font-size: 0.62rem; font-weight: 500; letter-spacing: 1px; opacity: 0.85; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 80px 0; }
+  .section-head { text-align: center; max-width: 680px; margin: 0 auto 52px; }
+  .section-head .eyebrow { margin-bottom: 18px; }
+  h2.section-title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+  .section-head p { color: var(--muted); margin-top: 14px; font-size: 1.05rem; }
+
+  /* Glass card base */
+  .glass {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 20px 60px -30px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .glass:hover { transform: translateY(-6px); border-color: rgba(192,132,252,0.5); box-shadow: 0 30px 70px -30px var(--glow), inset 0 1px 0 rgba(255,255,255,0.08); }
+
+  /* Promo strip */
+  .promo {
+    margin: 0 auto;
+    max-width: 760px;
+    text-align: center;
+    padding: 34px 28px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(168,85,247,0.08));
+    border: 1px dashed rgba(192,132,252,0.5);
+    border-radius: var(--radius);
+  }
+  .promo h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .promo p { color: var(--muted); margin-bottom: 18px; }
+  .code-box {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: "Space Grotesk", monospace;
+    background: rgba(7,6,12,0.6);
+    border: 1px solid var(--neon-soft);
+    border-radius: 12px;
+    padding: 12px 16px 12px 20px;
+  }
+  .code-box .code {
+    font-size: 1.4rem; font-weight: 700; letter-spacing: 4px; color: var(--neon-2);
+    text-shadow: 0 0 18px var(--glow);
+  }
+  .copy-btn {
+    font-family: "Sora"; font-weight: 700; font-size: 0.8rem;
+    padding: 8px 14px; border-radius: 8px; border: none; cursor: pointer;
+    background: var(--neon-soft); color: #fff; transition: background 0.2s ease;
+  }
+  .copy-btn:hover { background: var(--neon); }
+  .copy-btn.copied { background: #16a34a; }
+
+  /* Benefits grid */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .feature { padding: 30px 26px; }
+  .feature .ico {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+    font-size: 1.5rem; margin-bottom: 18px;
+    background: radial-gradient(circle at 30% 25%, rgba(192,132,252,0.35), rgba(124,58,237,0.12));
+    border: 1px solid var(--border); box-shadow: 0 0 22px -6px var(--glow);
+  }
+  .feature h3 { font-size: 1.18rem; margin-bottom: 10px; }
+  .feature p { color: var(--muted); font-size: 0.96rem; }
+
+  /* Inside the book */
+  .inside-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+  .chapters { display: flex; flex-direction: column; gap: 14px; }
+  .chapter { display: flex; gap: 18px; align-items: flex-start; padding: 20px 22px; }
+  .chapter .num { font-family: "Space Grotesk"; font-size: 1.3rem; font-weight: 700; color: var(--neon-2); min-width: 42px; }
+  .chapter h4 { font-size: 1.05rem; margin-bottom: 4px; }
+  .chapter p { color: var(--muted); font-size: 0.9rem; }
+  .inside-visual { display: grid; place-items: center; }
+  .portrait-card { padding: 14px; position: relative; max-width: 380px; }
+  .portrait-card img { width: 100%; border-radius: 14px; display: block; filter: contrast(1.05) saturate(1.05); }
+  .portrait-glow { position: absolute; inset: -2px; border-radius: var(--radius); box-shadow: inset 0 0 60px -10px var(--glow); pointer-events: none; }
+  .portrait-card .tag { position: absolute; bottom: 26px; left: 26px; right: 26px; padding: 14px 16px; border-radius: 12px; background: rgba(7,6,12,0.7); backdrop-filter: blur(8px); border: 1px solid var(--border); }
+  .portrait-card .tag strong { display:block; }
+  .portrait-card .tag span { font-size: 0.82rem; color: var(--muted); }
+
+  /* Testimonials */
+  .grid-3.testi .feature p { font-size: 0.98rem; color: var(--text); font-style: italic; margin-bottom: 18px; }
+  .testi-user { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--neon-soft), var(--neon)); display:grid; place-items:center; font-weight:700; color:#fff; }
+  .testi-user .who strong { display:block; font-size: 0.92rem; }
+  .testi-user .who span { font-size: 0.78rem; color: var(--muted); }
+  .stars { color: #fbbf24; letter-spacing: 2px; margin-bottom: 14px; font-size: 0.95rem; }
+
+  /* Final CTA */
+  .final {
+    position: relative; text-align: center;
+    padding: 70px 32px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(124,58,237,0.22), rgba(12,7,25,0.6));
+  }
+  .final h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin-bottom: 16px; }
+  .final p { color: var(--muted); max-width: 560px; margin: 0 auto 30px; font-size: 1.08rem; }
+  .final .price { margin-bottom: 26px; }
+  .final .price .now { font-size: 2.6rem; font-weight: 800; color: #fff; }
+  .final .price .was { font-size: 1.3rem; color: var(--muted); text-decoration: line-through; margin-left: 10px; }
+  .final .price .save { display:inline-block; margin-left: 12px; font-size:0.85rem; font-weight:700; color: var(--neon-2); border:1px solid var(--border); padding: 4px 12px; border-radius: 999px; }
+
+  /* Footer */
+  footer { padding: 60px 0 36px; border-top: 1px solid rgba(168,85,247,0.12); margin-top: 40px; }
+  .foot-grid { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 36px; }
+  .foot-brand { max-width: 320px; }
+  .foot-brand p { color: var(--muted); font-size: 0.92rem; margin-top: 14px; }
+  .foot-col h5 { font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--neon-2); margin-bottom: 14px; }
+  .foot-col a { display:block; color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
+  .foot-col a:hover { color: var(--neon-2); }
+  .foot-bottom { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 24px; border-top: 1px solid rgba(168,85,247,0.1); }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .inside-grid { grid-template-columns: 1fr; }
+    .mockup-stage { margin-top: 30px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .menu-toggle { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0;
+      background: rgba(7,6,12,0.96); padding: 22px 24px; gap: 18px; border-bottom: 1px solid var(--border);
+    }
+    .hero { padding-top: 50px; }
+  }
+  @media (max-width: 560px) {
+    .hero-meta { gap: 18px; }
+    .badge-float { right: 2%; }
+    .foot-grid { flex-direction: column; }
+    .book3d { --bw: 232px; --bh: 328px; --bt: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="skull-badge">💀</span>
+      Nocturnal <span class="accent">Mind</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#benefits">Benefits</a>
+      <a href="#inside">Inside</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#promo">Promo</a>
+      <a class="btn btn-primary nav-cta" href="https://sagep.gumroad.com/l/thebehaviorcode?wanted=true" target="_blank" rel="noopener">Get the Book</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><span class="dot"></span> Dark Psychology • Decoded</span>
+      <h1 class="hero-title">Read minds before they<br><span class="grad-text">speak a word.</span></h1>
+      <p class="hero-sub">
+        <strong>The Behavior Code</strong> is the underground field guide to human behavior — the silent signals, hidden motives,
+        and psychological patterns most people never notice. Learn to decode anyone.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://sagep.gumroad.com/l/thebehaviorcode?wanted=true" target="_blank" rel="noopener">Get The Behavior Code →</a>
+        <a class="btn btn-ghost" href="#inside">Look Inside</a>
+      </div>
+      <div class="hero-meta">
+        <div class="stat"><strong>12</strong><span>Decoding Chapters</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Reader Rating</span></div>
+        <div class="stat"><strong>3,400+</strong><span>Minds Unlocked</span></div>
+      </div>
+    </div>
+
+    <div class="mockup-stage reveal">
+      <div class="book3d" id="book3d" title="Drag to rotate">
+        <div class="book3d__cube" id="bookCube">
+          <div class="bookface front"></div>
+          <div class="bookface back"></div>
+          <div class="bookface spine"><span>THE BEHAVIOR CODE</span></div>
+          <div class="bookface pages"></div>
+          <div class="bookface top"></div>
+          <div class="bookface bottom"></div>
+        </div>
+      </div>
+      <div class="badge-float">25% OFF<small>CODE: MIND25</small></div>
+      <p class="rotate-hint">⟲ drag to rotate 360°</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section id="promo" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="promo reveal">
+      <h3>🔓 Unlock 25% off — limited drop</h3>
+      <p>Use this code at checkout and own <strong>The Behavior Code</strong> for less.</p>
+      <div class="code-box">
+        <span class="code" id="promoCode">MIND25</span>
+        <button class="copy-btn" id="copyBtn">Copy</button>
+      </div>
+      <div style="margin-top:22px;">
+        <a class="btn btn-primary" href="https://sagep.gumroad.com/l/thebehaviorcode?wanted=true" target="_blank" rel="noopener">Apply at Checkout →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Why it hits different</span>
+      <h2 class="section-title">What you'll gain inside the dark</h2>
+      <p>No fluff. No recycled self-help. Pure behavioral leverage you can use the moment you close the last page.</p>
+    </div>
+    <div class="grid-3">
+      <div class="glass feature reveal">
+        <div class="ico">🧠</div>
+        <h3>Read True Intent</h3>
+        <p>Spot what people <em>really</em> mean behind their words, posture, and micro-expressions.</p>
+      </div>
+      <div class="glass feature reveal">
+        <div class="ico">🛡️</div>
+        <h3>Manipulation Shield</h3>
+        <p>Recognize dark tactics in real time and shut them down before they touch you.</p>
+      </div>
+      <div class="glass feature reveal">
+        <div class="ico">🎯</div>
+        <h3>Influence on Demand</h3>
+        <p>Use ethical persuasion frameworks that move people without pressure.</p>
+      </div>
+      <div class="glass feature reveal">
+        <div class="ico">🌙</div>
+        <h3>Calm Under Pressure</h3>
+        <p>Stay the most composed person in every room, negotiation, and conflict.</p>
+      </div>
+      <div class="glass feature reveal">
+        <div class="ico">🔍</div>
+        <h3>Pattern Recognition</h3>
+        <p>Predict behavior before it happens by mapping repeatable human patterns.</p>
+      </div>
+      <div class="glass feature reveal">
+        <div class="ico">⚡</div>
+        <h3>Instant Application</h3>
+        <p>Each chapter ends with a field drill you can run in your next conversation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE THE BOOK -->
+<section id="inside">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> A look behind the cover</span>
+      <h2 class="section-title">Inside The Behavior Code</h2>
+      <p>A guided descent through the architecture of the human mind.</p>
+    </div>
+    <div class="inside-grid">
+      <div class="chapters">
+        <div class="glass chapter reveal"><span class="num">01</span><div><h4>Communication & Body Skills</h4><p>Read tone, posture, and the silent signals behind every word.</p></div></div>
+        <div class="glass chapter reveal"><span class="num">02</span><div><h4>Group Dynamics & Relationships</h4><p>How people shift, bond, and compete inside groups and connections.</p></div></div>
+        <div class="glass chapter reveal"><span class="num">03</span><div><h4>Memory, Perception & Attention</h4><p>Why the mind filters reality — and how to use those blind spots.</p></div></div>
+        <div class="glass chapter reveal"><span class="num">04</span><div><h4>Personality & Individual Differences</h4><p>Map the traits that make each person predictable in their own way.</p></div></div>
+        <div class="glass chapter reveal"><span class="num">05</span><div><h4>Social Influence & Persuasion</h4><p>The ethical frameworks that move people toward yes.</p></div></div>
+        <div class="glass chapter reveal"><span class="num">06</span><div><h4>Motivation & Drives</h4><p>The hidden engines behind every choice and craving.</p></div></div>
+        <div class="glass chapter reveal"><span class="num">07</span><div><h4>Emotions & Mood</h4><p>Decode emotional states and the levers that shift them.</p></div></div>
+        <div class="glass chapter reveal"><span class="num">08</span><div><h4>Habits & Conditioning</h4><p>How behavior is built, broken, and rewired over time.</p></div></div>
+      </div>
+      <div class="inside-visual reveal">
+        <div class="glass portrait-card">
+          <img src="pfp.jpg" alt="The mind behind The Behavior Code" />
+          <span class="portrait-glow"></span>
+          <div class="tag">
+            <strong>Nocturnal Mind</strong>
+            <span>Author · Behavioral pattern researcher</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Verified readers</span>
+      <h2 class="section-title">What the unlocked are saying</h2>
+    </div>
+    <div class="grid-3 testi">
+      <div class="glass feature reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I read people at work completely differently now. This should honestly be illegal."</p>
+        <div class="testi-user"><span class="avatar">M</span><div class="who"><strong>Marcus D.</strong><span>Sales Lead</span></div></div>
+      </div>
+      <div class="glass feature reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The manipulation shield chapter alone saved me from a toxic business deal. Worth 10x the price."</p>
+        <div class="testi-user"><span class="avatar">S</span><div class="who"><strong>Sofia R.</strong><span>Founder</span></div></div>
+      </div>
+      <div class="glass feature reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Dark, sharp, and weirdly practical. I finished it in one night and re-read it twice."</p>
+        <div class="testi-user"><span class="avatar">J</span><div class="who"><strong>Jules T.</strong><span>Psych Student</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="wrap">
+    <div class="glass final reveal">
+      <span class="eyebrow"><span class="dot"></span> Last call</span>
+      <h2>Decode the mind. <span class="grad-text">Own the room.</span></h2>
+      <p>Join thousands rewiring how they see people. Your copy of The Behavior Code is one click away.</p>
+      <div class="price">
+        <span class="now">$14.99</span>
+        <span class="was">$19.99</span>
+        <span class="save">Save 25% with MIND25</span>
+      </div>
+      <a class="btn btn-primary" style="--pad-y:18px; font-size:1.1rem;" href="https://sagep.gumroad.com/l/thebehaviorcode?wanted=true" target="_blank" rel="noopener">Get The Behavior Code Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="skull-badge">💀</span> Nocturnal <span class="accent">Mind</span></a>
+        <p>Premium psychology resources for those who'd rather understand the game than be played by it.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#benefits">Benefits</a>
+        <a href="#inside">Inside the Book</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#promo">Promo Code</a>
+      </div>
+      <div class="foot-col">
+        <h5>Get It</h5>
+        <a href="https://sagep.gumroad.com/l/thebehaviorcode?wanted=true" target="_blank" rel="noopener">Buy The Behavior Code</a>
+        <a href="https://sagep.gumroad.com/l/thebehaviorcode?wanted=true" target="_blank" rel="noopener">Use Code MIND25</a>
+        <a href="https://sagep.gumroad.com/l/thebehaviorcode?wanted=true" target="_blank" rel="noopener">Instant Download</a>
+      </div>
+      <div class="foot-col">
+        <h5>Connect</h5>
+        <a href="https://sagep.gumroad.com/l/thebehaviorcode?wanted=true" target="_blank" rel="noopener">Gumroad Store</a>
+        <a href="#top">Back to Top</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      © <span id="year"></span> Nocturnal Mind · The Behavior Code. All rights reserved. Crafted for the curious.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Copy promo code
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async () => {
+    const code = document.getElementById('promoCode').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch (e) {
+      const t = document.createElement('textarea');
+      t.value = code; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    copyBtn.textContent = 'Copied!';
+    copyBtn.classList.add('copied');
+    setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1800);
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (Math.min(i % 6, 5) * 0.07) + 's';
+    io.observe(el);
+  });
+
+  // Drag to rotate the 3D book a full 360° (auto-spins until grabbed)
+  const book3d = document.getElementById('book3d');
+  const cube = document.getElementById('bookCube');
+  if (book3d && cube) {
+    let dragging = false, lastX = 0, lastY = 0, ry = -28, rx = -6;
+    const apply = () => { cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; };
+
+    book3d.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX; lastY = e.clientY;
+      cube.style.animation = 'none';           // stop auto-spin, hand control to user
+      apply();
+      book3d.setPointerCapture(e.pointerId);
+    });
+    book3d.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      ry += (e.clientX - lastX) * 0.5;          // full 360° horizontal
+      rx -= (e.clientY - lastY) * 0.3;
+      rx = Math.max(-35, Math.min(35, rx));     // clamp vertical tilt
+      lastX = e.clientX; lastY = e.clientY;
+      apply();
+    });
+    const stop = () => { dragging = false; };
+    book3d.addEventListener('pointerup', stop);
+    book3d.addEventListener('pointercancel', stop);
+  }
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
